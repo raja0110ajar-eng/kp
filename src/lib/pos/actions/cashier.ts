@@ -39,6 +39,7 @@ export interface PosCompletedOrderSummary {
   cashReceived: number | null;
   changeAmount: number | null;
   completedAt: string;
+  items: PosQueueItemLine[];
 }
 
 export async function canAccessCashierPos(): Promise<boolean> {
@@ -162,6 +163,13 @@ export async function getTodayCompletedPosOrders(): Promise<PosCompletedOrderSum
       customer_name,
       total,
       updated_at,
+      order_items (
+        id,
+        product_name,
+        unit_price,
+        quantity,
+        line_total
+      ),
       payments (
         method,
         cash_received,
@@ -185,6 +193,13 @@ export async function getTodayCompletedPosOrders(): Promise<PosCompletedOrderSum
     customer_name: string;
     total: number;
     updated_at: string;
+    order_items: Array<{
+      id: string;
+      product_name: string;
+      unit_price: number;
+      quantity: number;
+      line_total: number;
+    }> | null;
     payments:
       | Array<{
           method: PaymentMethod;
@@ -210,6 +225,13 @@ export async function getTodayCompletedPosOrders(): Promise<PosCompletedOrderSum
       cashReceived: pay?.cash_received ?? null,
       changeAmount: pay?.change_amount ?? null,
       completedAt: row.updated_at,
+      items: (row.order_items ?? []).map((item) => ({
+        id: item.id,
+        productName: item.product_name,
+        unitPrice: item.unit_price,
+        quantity: item.quantity,
+        lineTotal: item.line_total,
+      })),
     };
   });
 }
