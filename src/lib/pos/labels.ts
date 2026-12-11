@@ -10,7 +10,7 @@ export const TERMINAL_ROLE_DEST: Record<TerminalRole, string> = {
   reseller_menu: '/reseller/menu',
   pos: '/kasir',
   kiosk: '/kiosk',
-};
+};  
 
 export const POS_PAYMENT_MODE_LABEL: Record<PosPaymentMode, string> = {
   cash: 'Tunai',
